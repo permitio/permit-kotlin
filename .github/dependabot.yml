@@ -6,6 +6,10 @@ updates:
     cooldown: { default-days: 7, semver-major-days: 14 }
     open-pull-requests-limit: 5
     commit-message: { prefix: deps }
+    # CodeQL 2.27.7 cannot trace the 2.5.0 compiler. Keep runtime updates enabled.
+    ignore:
+      - dependency-name: 'org.jetbrains.kotlin.jvm'
+        versions: ['2.5.0']
     groups:
       gradle-tooling:
         patterns: ['org.junit*', 'org.jetbrains.kotlin*', 'org.jlleitschuh.gradle.ktlint*']
