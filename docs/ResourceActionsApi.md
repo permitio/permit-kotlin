@@ -1,6 +1,6 @@
 # ResourceActionsApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -10,36 +10,21 @@ Method | HTTP request | Description
 [**listResourceActions**](ResourceActionsApi.md#listResourceActions) | **GET** /v2/schema/{proj_id}/{env_id}/resources/{resource_id}/actions | List Resource Actions
 [**updateResourceAction**](ResourceActionsApi.md#updateResourceAction) | **PATCH** /v2/schema/{proj_id}/{env_id}/resources/{resource_id}/actions/{action_id} | Update Resource Action
 
-
 <a name="createResourceAction"></a>
-# **createResourceAction**
-> ResourceActionRead createResourceAction(projId, envId, resourceId, resourceActionCreate)
-
+## `createResourceAction`
 Create Resource Action
 
 Creates a new action that can affect the resource.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceActionsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val resourceId : kotlin.String = resourceId_example // kotlin.String | Either the unique id of the resource, or the URL-friendly key of the resource (i.e: the \"slug\").
-val resourceActionCreate : ResourceActionCreate =  // ResourceActionCreate | 
-try {
-    val result : ResourceActionRead = apiInstance.createResourceAction(projId, envId, resourceId, resourceActionCreate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceActionsApi#createResourceAction")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceActionsApi#createResourceAction")
-    e.printStackTrace()
-}
+```kotlin
+fun createResourceAction(
+    projId: String,
+    envId: String,
+    resourceId: String,
+    resourceActionCreate: ResourceActionCreate,
+): ResourceActionRead
 ```
 
 ### Parameters
@@ -57,9 +42,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -67,33 +50,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="deleteResourceAction"></a>
-# **deleteResourceAction**
-> deleteResourceAction(projId, envId, resourceId, actionId)
-
+## `deleteResourceAction`
 Delete Resource Action
 
 Deletes the action and all its related data. This includes any permissions granted to perform the action.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceActionsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val resourceId : kotlin.String = resourceId_example // kotlin.String | Either the unique id of the resource, or the URL-friendly key of the resource (i.e: the \"slug\").
-val actionId : kotlin.String = actionId_example // kotlin.String | Either the unique id of the action, or the URL-friendly key of the action (i.e: the \"slug\").
-try {
-    apiInstance.deleteResourceAction(projId, envId, resourceId, actionId)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceActionsApi#deleteResourceAction")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceActionsApi#deleteResourceAction")
-    e.printStackTrace()
-}
+```kotlin
+fun deleteResourceAction(
+    projId: String,
+    envId: String,
+    resourceId: String,
+    actionId: String,
+)
 ```
 
 ### Parameters
@@ -111,9 +81,7 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -121,34 +89,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="getResourceAction"></a>
-# **getResourceAction**
-> ResourceActionRead getResourceAction(projId, envId, resourceId, actionId)
-
+## `getResourceAction`
 Get Resource Action
 
 Gets a single action defined on the resource, if such action exists.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceActionsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val resourceId : kotlin.String = resourceId_example // kotlin.String | Either the unique id of the resource, or the URL-friendly key of the resource (i.e: the \"slug\").
-val actionId : kotlin.String = actionId_example // kotlin.String | Either the unique id of the action, or the URL-friendly key of the action (i.e: the \"slug\").
-try {
-    val result : ResourceActionRead = apiInstance.getResourceAction(projId, envId, resourceId, actionId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceActionsApi#getResourceAction")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceActionsApi#getResourceAction")
-    e.printStackTrace()
-}
+```kotlin
+fun getResourceAction(
+    projId: String,
+    envId: String,
+    resourceId: String,
+    actionId: String,
+): ResourceActionRead
 ```
 
 ### Parameters
@@ -166,9 +120,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -176,35 +128,21 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="listResourceActions"></a>
-# **listResourceActions**
-> kotlin.collections.List&lt;ResourceActionRead&gt; listResourceActions(projId, envId, resourceId, page, perPage)
-
+## `listResourceActions`
 List Resource Actions
 
 Lists all the actions defined on the resource.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceActionsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val resourceId : kotlin.String = resourceId_example // kotlin.String | Either the unique id of the resource, or the URL-friendly key of the resource (i.e: the \"slug\").
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    val result : kotlin.collections.List<ResourceActionRead> = apiInstance.listResourceActions(projId, envId, resourceId, page, perPage)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceActionsApi#listResourceActions")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceActionsApi#listResourceActions")
-    e.printStackTrace()
-}
+```kotlin
+fun listResourceActions(
+    projId: String,
+    envId: String,
+    resourceId: String,
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+): List<ResourceActionRead>
 ```
 
 ### Parameters
@@ -223,9 +161,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -233,35 +169,21 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="updateResourceAction"></a>
-# **updateResourceAction**
-> ResourceActionRead updateResourceAction(projId, envId, resourceId, actionId, resourceActionUpdate)
-
+## `updateResourceAction`
 Update Resource Action
 
 Partially updates the action defined on a resource. Fields that will be provided will be completely overwritten.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceActionsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val resourceId : kotlin.String = resourceId_example // kotlin.String | Either the unique id of the resource, or the URL-friendly key of the resource (i.e: the \"slug\").
-val actionId : kotlin.String = actionId_example // kotlin.String | Either the unique id of the action, or the URL-friendly key of the action (i.e: the \"slug\").
-val resourceActionUpdate : ResourceActionUpdate =  // ResourceActionUpdate | 
-try {
-    val result : ResourceActionRead = apiInstance.updateResourceAction(projId, envId, resourceId, actionId, resourceActionUpdate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceActionsApi#updateResourceAction")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceActionsApi#updateResourceAction")
-    e.printStackTrace()
-}
+```kotlin
+fun updateResourceAction(
+    projId: String,
+    envId: String,
+    resourceId: String,
+    actionId: String,
+    resourceActionUpdate: ResourceActionUpdate,
+): ResourceActionRead
 ```
 
 ### Parameters
@@ -280,12 +202,9 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
  - **Accept**: application/json
-

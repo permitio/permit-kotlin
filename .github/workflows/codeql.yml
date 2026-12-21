@@ -1,0 +1,55 @@
+name: CodeQL
+
+on:
+  workflow_call:
+  schedule:
+    - cron: '37 6 * * 3'
+
+permissions:
+  contents: read
+  security-events: write
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  analyze:
+    name: Analyze ${{ matrix.language }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: java-kotlin
+            build: manual
+          - language: actions
+            build: none
+          - language: javascript-typescript
+            build: none
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        if: matrix.build == 'manual'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: matrix.build == 'manual'
+        with:
+          distribution: temurin
+          java-version: '25.0.5+100000002.0.LTS'
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build }}
+          queries: security-extended
+          dependency-caching: false
+      - name: Compile Kotlin sources and the JUnit checker inside the CodeQL tracer
+        if: matrix.build == 'manual'
+        run: |
+          ./gradlew --no-daemon --no-build-cache --warning-mode fail clean compileKotlin
+          javac --release 17 -Xlint:all -Werror -d "$RUNNER_TEMP" .github/scripts/CheckTests.java
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}

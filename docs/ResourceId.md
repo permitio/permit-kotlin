@@ -1,9 +1,7 @@
-
 # ResourceId
 
-## Properties
-Name | Type | Description | Notes
------------- | ------------- | ------------- | -------------
+A resource UUID or key represented by a JSON string.
 
-
-
+```kotlin
+typealias ResourceId = String
+```

@@ -1,9 +1,7 @@
-
 # Attributes
 
-## Properties
-Name | Type | Description | Notes
------------- | ------------- | ------------- | -------------
+A JSON value in a user attribute.
 
-
-
+```kotlin
+typealias Attributes = Any
+```

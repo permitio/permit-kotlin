@@ -1,6 +1,6 @@
 # ConditionSetsApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -10,35 +10,20 @@ Method | HTTP request | Description
 [**listConditionSets**](ConditionSetsApi.md#listConditionSets) | **GET** /v2/schema/{proj_id}/{env_id}/condition_sets | List Condition Sets
 [**updateConditionSet**](ConditionSetsApi.md#updateConditionSet) | **PATCH** /v2/schema/{proj_id}/{env_id}/condition_sets/{condition_set_id} | Update Condition Set
 
-
 <a name="createConditionSet"></a>
-# **createConditionSet**
-> ConditionSetRead createConditionSet(projId, envId, conditionSetCreate)
-
+## `createConditionSet`
 Create Condition Set
 
 Creates a new condition set (can be either a user set or a resource set).
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ConditionSetsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val conditionSetCreate : ConditionSetCreate =  // ConditionSetCreate | 
-try {
-    val result : ConditionSetRead = apiInstance.createConditionSet(projId, envId, conditionSetCreate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ConditionSetsApi#createConditionSet")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ConditionSetsApi#createConditionSet")
-    e.printStackTrace()
-}
+```kotlin
+fun createConditionSet(
+    projId: String,
+    envId: String,
+    conditionSetCreate: ConditionSetCreate,
+): ConditionSetRead
 ```
 
 ### Parameters
@@ -55,9 +40,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -65,32 +48,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="deleteConditionSet"></a>
-# **deleteConditionSet**
-> deleteConditionSet(projId, envId, conditionSetId)
-
+## `deleteConditionSet`
 Delete Condition Set
 
 Deletes a condition set and all its related data. This includes any permissions granted to said condition set (i.e: any matching condition set rules).
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ConditionSetsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val conditionSetId : kotlin.String = conditionSetId_example // kotlin.String | Either the unique id of the condition set, or the URL-friendly key of the condition set (i.e: the \"slug\").
-try {
-    apiInstance.deleteConditionSet(projId, envId, conditionSetId)
-} catch (e: ClientException) {
-    println("4xx response calling ConditionSetsApi#deleteConditionSet")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ConditionSetsApi#deleteConditionSet")
-    e.printStackTrace()
-}
+```kotlin
+fun deleteConditionSet(
+    projId: String,
+    envId: String,
+    conditionSetId: String,
+)
 ```
 
 ### Parameters
@@ -107,9 +77,7 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -117,33 +85,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="getConditionSet"></a>
-# **getConditionSet**
-> ConditionSetRead getConditionSet(projId, envId, conditionSetId)
-
+## `getConditionSet`
 Get Condition Set
 
 Gets a single condition set, if such condition set exists.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ConditionSetsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val conditionSetId : kotlin.String = conditionSetId_example // kotlin.String | Either the unique id of the condition set, or the URL-friendly key of the condition set (i.e: the \"slug\").
-try {
-    val result : ConditionSetRead = apiInstance.getConditionSet(projId, envId, conditionSetId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ConditionSetsApi#getConditionSet")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ConditionSetsApi#getConditionSet")
-    e.printStackTrace()
-}
+```kotlin
+fun getConditionSet(
+    projId: String,
+    envId: String,
+    conditionSetId: String,
+): ConditionSetRead
 ```
 
 ### Parameters
@@ -160,9 +114,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -170,35 +122,21 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="listConditionSets"></a>
-# **listConditionSets**
-> kotlin.collections.List&lt;ConditionSetRead&gt; listConditionSets(projId, envId, type, page, perPage)
-
+## `listConditionSets`
 List Condition Sets
 
 Lists all condition sets matching a filter.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ConditionSetsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val type : ConditionSetType =  // ConditionSetType | if provided, will return only the condition sets of the specified type. e.g: only user sets.
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    val result : kotlin.collections.List<ConditionSetRead> = apiInstance.listConditionSets(projId, envId, type, page, perPage)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ConditionSetsApi#listConditionSets")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ConditionSetsApi#listConditionSets")
-    e.printStackTrace()
-}
+```kotlin
+fun listConditionSets(
+    projId: String,
+    envId: String,
+    type: ConditionSetType? = null,
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+): List<ConditionSetRead>
 ```
 
 ### Parameters
@@ -207,7 +145,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **projId** | **kotlin.String**| Either the unique id of the project, or the URL-friendly key of the project (i.e: the \&quot;slug\&quot;). |
  **envId** | **kotlin.String**| Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \&quot;slug\&quot;). |
- **type** | [**ConditionSetType**](.md)| if provided, will return only the condition sets of the specified type. e.g: only user sets. | [optional]
+**type** | **ConditionSetType** | Limit results to this condition set type. | [optional]
  **page** | **kotlin.Int**| Page number of the results to fetch, starting at 1. | [optional] [default to 1]
  **perPage** | **kotlin.Int**| The number of results per page (max 100). | [optional] [default to 30]
 
@@ -217,9 +155,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -227,34 +163,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="updateConditionSet"></a>
-# **updateConditionSet**
-> ConditionSetRead updateConditionSet(projId, envId, conditionSetId, conditionSetUpdate)
-
+## `updateConditionSet`
 Update Condition Set
 
 Partially updates a condition set. Fields that will be provided will be completely overwritten.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ConditionSetsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val conditionSetId : kotlin.String = conditionSetId_example // kotlin.String | Either the unique id of the condition set, or the URL-friendly key of the condition set (i.e: the \"slug\").
-val conditionSetUpdate : ConditionSetUpdate =  // ConditionSetUpdate | 
-try {
-    val result : ConditionSetRead = apiInstance.updateConditionSet(projId, envId, conditionSetId, conditionSetUpdate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ConditionSetsApi#updateConditionSet")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ConditionSetsApi#updateConditionSet")
-    e.printStackTrace()
-}
+```kotlin
+fun updateConditionSet(
+    projId: String,
+    envId: String,
+    conditionSetId: String,
+    conditionSetUpdate: ConditionSetUpdate,
+): ConditionSetRead
 ```
 
 ### Parameters
@@ -272,12 +194,9 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
  - **Accept**: application/json
-

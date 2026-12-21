@@ -1,43 +1,28 @@
 # AuditElementsDataApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**elementsListAuditLogs**](AuditElementsDataApi.md#elementsListAuditLogs) | **GET** /v2/elements/{proj_id}/{env_id}/config/{elements_config_id}/data/audit_logs | List audit logs
 
-
 <a name="elementsListAuditLogs"></a>
-# **elementsListAuditLogs**
-> PaginatedResultAuditLog elementsListAuditLogs(projId, envId, elementsConfigId, search, page, perPage)
-
+## `elementsListAuditLogs`
 List audit logs
 
 Lists audit logs for for specific elements config (tenant scope)
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = AuditElementsDataApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val elementsConfigId : kotlin.String = elementsConfigId_example // kotlin.String | Either the unique id of the elements_config, or the URL-friendly key of the elements_config (i.e: the \"slug\").
-val search : kotlin.String = search_example // kotlin.String | Text search for the email field
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    val result : PaginatedResultAuditLog = apiInstance.elementsListAuditLogs(projId, envId, elementsConfigId, search, page, perPage)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling AuditElementsDataApi#elementsListAuditLogs")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling AuditElementsDataApi#elementsListAuditLogs")
-    e.printStackTrace()
-}
+```kotlin
+fun elementsListAuditLogs(
+    projId: String,
+    envId: String,
+    elementsConfigId: String,
+    search: String? = null,
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+): PaginatedResultAuditLog
 ```
 
 ### Parameters
@@ -57,12 +42,9 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
-

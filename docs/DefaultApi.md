@@ -1,6 +1,6 @@
 # DefaultApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -10,30 +10,14 @@ Method | HTTP request | Description
 [**getOrganizationWithAuthn**](DefaultApi.md#getOrganizationWithAuthn) | **GET** /v2/stress/db/organization_auth | Get Organization With Authn
 [**getOrganizationWithAuthz**](DefaultApi.md#getOrganizationWithAuthz) | **GET** /v2/stress/db/organization_authz | Get Organization With Authz
 
-
 <a name="dummy"></a>
-# **dummy**
-> kotlin.Any dummy()
-
+## `dummy`
 Dummy
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = DefaultApi()
-try {
-    val result : kotlin.Any = apiInstance.dummy()
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling DefaultApi#dummy")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling DefaultApi#dummy")
-    e.printStackTrace()
-}
+```kotlin
+fun dummy(): kotlin.Any
 ```
 
 ### Parameters
@@ -41,7 +25,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**kotlin.Any**](kotlin.Any.md)
+**kotlin.Any**
 
 ### Authorization
 
@@ -53,28 +37,13 @@ No authorization required
  - **Accept**: application/json
 
 <a name="dummyDb"></a>
-# **dummyDb**
-> kotlin.Any dummyDb()
-
+## `dummyDb`
 Dummy Db
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = DefaultApi()
-try {
-    val result : kotlin.Any = apiInstance.dummyDb()
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling DefaultApi#dummyDb")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling DefaultApi#dummyDb")
-    e.printStackTrace()
-}
+```kotlin
+fun dummyDb(): kotlin.Any
 ```
 
 ### Parameters
@@ -82,7 +51,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**kotlin.Any**](kotlin.Any.md)
+**kotlin.Any**
 
 ### Authorization
 
@@ -94,28 +63,13 @@ No authorization required
  - **Accept**: application/json
 
 <a name="getOrganizationV2StressDbOrganizationGet"></a>
-# **getOrganizationV2StressDbOrganizationGet**
-> OrganizationRead getOrganizationV2StressDbOrganizationGet()
-
+## `getOrganizationV2StressDbOrganizationGet`
 Get Organization
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = DefaultApi()
-try {
-    val result : OrganizationRead = apiInstance.getOrganizationV2StressDbOrganizationGet()
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling DefaultApi#getOrganizationV2StressDbOrganizationGet")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling DefaultApi#getOrganizationV2StressDbOrganizationGet")
-    e.printStackTrace()
-}
+```kotlin
+fun getOrganizationV2StressDbOrganizationGet(): OrganizationRead
 ```
 
 ### Parameters
@@ -135,28 +89,13 @@ No authorization required
  - **Accept**: application/json
 
 <a name="getOrganizationWithAuthn"></a>
-# **getOrganizationWithAuthn**
-> OrganizationRead getOrganizationWithAuthn()
-
+## `getOrganizationWithAuthn`
 Get Organization With Authn
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = DefaultApi()
-try {
-    val result : OrganizationRead = apiInstance.getOrganizationWithAuthn()
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling DefaultApi#getOrganizationWithAuthn")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling DefaultApi#getOrganizationWithAuthn")
-    e.printStackTrace()
-}
+```kotlin
+fun getOrganizationWithAuthn(): OrganizationRead
 ```
 
 ### Parameters
@@ -168,9 +107,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -178,28 +115,13 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="getOrganizationWithAuthz"></a>
-# **getOrganizationWithAuthz**
-> OrganizationRead getOrganizationWithAuthz()
-
+## `getOrganizationWithAuthz`
 Get Organization With Authz
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = DefaultApi()
-try {
-    val result : OrganizationRead = apiInstance.getOrganizationWithAuthz()
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling DefaultApi#getOrganizationWithAuthz")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling DefaultApi#getOrganizationWithAuthz")
-    e.printStackTrace()
-}
+```kotlin
+fun getOrganizationWithAuthz(): OrganizationRead
 ```
 
 ### Parameters
@@ -211,12 +133,9 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
-

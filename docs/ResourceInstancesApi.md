@@ -1,6 +1,6 @@
 # ResourceInstancesApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -10,35 +10,20 @@ Method | HTTP request | Description
 [**listResourceInstances**](ResourceInstancesApi.md#listResourceInstances) | **GET** /v2/facts/{proj_id}/{env_id}/resource_instances | List Resource Instances
 [**updateResourceInstance**](ResourceInstancesApi.md#updateResourceInstance) | **PATCH** /v2/facts/{proj_id}/{env_id}/resource_instances/{instance_id} | Update Resource Instance
 
-
 <a name="createResourceInstance"></a>
-# **createResourceInstance**
-> ResourceInstanceRead createResourceInstance(projId, envId, resourceInstanceCreate)
-
+## `createResourceInstance`
 Create Resource Instance
 
 Creates a new instance inside the Permit.io system.  If the instance is already created: will return 200 instead of 201, and will return the existing instance object in the response body.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceInstancesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val resourceInstanceCreate : ResourceInstanceCreate =  // ResourceInstanceCreate | 
-try {
-    val result : ResourceInstanceRead = apiInstance.createResourceInstance(projId, envId, resourceInstanceCreate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceInstancesApi#createResourceInstance")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceInstancesApi#createResourceInstance")
-    e.printStackTrace()
-}
+```kotlin
+fun createResourceInstance(
+    projId: String,
+    envId: String,
+    resourceInstanceCreate: ResourceInstanceCreate,
+): ResourceInstanceRead
 ```
 
 ### Parameters
@@ -55,9 +40,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -65,32 +48,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="deleteResourceInstance"></a>
-# **deleteResourceInstance**
-> deleteResourceInstance(projId, envId, instanceId)
-
+## `deleteResourceInstance`
 Delete Resource Instance
 
 Deletes the instance and all its related data.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceInstancesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val instanceId : kotlin.String = instanceId_example // kotlin.String | Either the unique id of the resource instance, or the URL-friendly key of the resource instance (i.e: the \"slug\").
-try {
-    apiInstance.deleteResourceInstance(projId, envId, instanceId)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceInstancesApi#deleteResourceInstance")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceInstancesApi#deleteResourceInstance")
-    e.printStackTrace()
-}
+```kotlin
+fun deleteResourceInstance(
+    projId: String,
+    envId: String,
+    instanceId: String,
+)
 ```
 
 ### Parameters
@@ -107,9 +77,7 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -117,33 +85,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="getResourceInstance"></a>
-# **getResourceInstance**
-> ResourceInstanceRead getResourceInstance(projId, envId, instanceId)
-
+## `getResourceInstance`
 Get Resource Instance
 
 Gets a instance, if such instance exists. Otherwise returns 404.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceInstancesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val instanceId : kotlin.String = instanceId_example // kotlin.String | Either the unique id of the resource instance, or the URL-friendly key of the resource instance (i.e: the \"slug\").
-try {
-    val result : ResourceInstanceRead = apiInstance.getResourceInstance(projId, envId, instanceId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceInstancesApi#getResourceInstance")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceInstancesApi#getResourceInstance")
-    e.printStackTrace()
-}
+```kotlin
+fun getResourceInstance(
+    projId: String,
+    envId: String,
+    instanceId: String,
+): ResourceInstanceRead
 ```
 
 ### Parameters
@@ -160,9 +114,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -170,34 +122,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="listResourceInstances"></a>
-# **listResourceInstances**
-> kotlin.collections.List&lt;ResourceInstanceRead&gt; listResourceInstances(projId, envId, page, perPage)
-
+## `listResourceInstances`
 List Resource Instances
 
 Lists all the resource instances defined within an environment.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceInstancesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    val result : kotlin.collections.List<ResourceInstanceRead> = apiInstance.listResourceInstances(projId, envId, page, perPage)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceInstancesApi#listResourceInstances")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceInstancesApi#listResourceInstances")
-    e.printStackTrace()
-}
+```kotlin
+fun listResourceInstances(
+    projId: String,
+    envId: String,
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+): List<ResourceInstanceRead>
 ```
 
 ### Parameters
@@ -215,9 +153,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -225,34 +161,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="updateResourceInstance"></a>
-# **updateResourceInstance**
-> ResourceInstanceRead updateResourceInstance(projId, envId, instanceId, resourceInstanceUpdate)
-
+## `updateResourceInstance`
 Update Resource Instance
 
 Partially updates the instance definition. Fields that will be provided will be completely overwritten.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceInstancesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val instanceId : kotlin.String = instanceId_example // kotlin.String | Either the unique id of the resource instance, or the URL-friendly key of the resource instance (i.e: the \"slug\").
-val resourceInstanceUpdate : ResourceInstanceUpdate =  // ResourceInstanceUpdate | 
-try {
-    val result : ResourceInstanceRead = apiInstance.updateResourceInstance(projId, envId, instanceId, resourceInstanceUpdate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceInstancesApi#updateResourceInstance")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceInstancesApi#updateResourceInstance")
-    e.printStackTrace()
-}
+```kotlin
+fun updateResourceInstance(
+    projId: String,
+    envId: String,
+    instanceId: String,
+    resourceInstanceUpdate: ResourceInstanceUpdate,
+): ResourceInstanceRead
 ```
 
 ### Parameters
@@ -270,12 +192,9 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
  - **Accept**: application/json
-

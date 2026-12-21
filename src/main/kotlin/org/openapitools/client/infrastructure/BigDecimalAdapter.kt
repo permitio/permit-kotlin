@@ -6,12 +6,8 @@ import java.math.BigDecimal
 
 class BigDecimalAdapter {
     @ToJson
-    fun toJson(value: BigDecimal): String {
-        return value.toPlainString()
-    }
+    fun toJson(value: BigDecimal): String = value.toPlainString()
 
     @FromJson
-    fun fromJson(value: String): BigDecimal {
-        return BigDecimal(value)
-    }
+    fun fromJson(value: String): BigDecimal = BigDecimal(value)
 }

@@ -1,9 +1,7 @@
-
 # Settings
 
-## Properties
-Name | Type | Description | Notes
------------- | ------------- | ------------- | -------------
+A JSON value in an Elements configuration.
 
-
-
+```kotlin
+typealias Settings = Any
+```

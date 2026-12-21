@@ -1,6 +1,6 @@
 # ResourceAttributesApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -10,36 +10,21 @@ Method | HTTP request | Description
 [**listResourceAttributes**](ResourceAttributesApi.md#listResourceAttributes) | **GET** /v2/schema/{proj_id}/{env_id}/resources/{resource_id}/attributes | List Resource Attributes
 [**updateResourceAttribute**](ResourceAttributesApi.md#updateResourceAttribute) | **PATCH** /v2/schema/{proj_id}/{env_id}/resources/{resource_id}/attributes/{attribute_id} | Update Resource Attribute
 
-
 <a name="createResourceAttribute"></a>
-# **createResourceAttribute**
-> ResourceAttributeRead createResourceAttribute(projId, envId, resourceId, resourceAttributeCreate)
-
+## `createResourceAttribute`
 Create Resource Attribute
 
 Creates a new attribute as part of the resource definition.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceAttributesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val resourceId : kotlin.String = resourceId_example // kotlin.String | Either the unique id of the resource, or the URL-friendly key of the resource (i.e: the \"slug\").
-val resourceAttributeCreate : ResourceAttributeCreate =  // ResourceAttributeCreate | 
-try {
-    val result : ResourceAttributeRead = apiInstance.createResourceAttribute(projId, envId, resourceId, resourceAttributeCreate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceAttributesApi#createResourceAttribute")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceAttributesApi#createResourceAttribute")
-    e.printStackTrace()
-}
+```kotlin
+fun createResourceAttribute(
+    projId: String,
+    envId: String,
+    resourceId: String,
+    resourceAttributeCreate: ResourceAttributeCreate,
+): ResourceAttributeRead
 ```
 
 ### Parameters
@@ -57,9 +42,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -67,35 +50,22 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="deleteResourceAttribute"></a>
-# **deleteResourceAttribute**
-> deleteResourceAttribute(projId, envId, resourceId, attributeId, page, perPage)
-
+## `deleteResourceAttribute`
 Delete Resource Attribute
 
 Deletes the attribute and all its related data.  Note: If the attribute is used by policies, removing it will cause the attribute to evaluate as &#x60;undefined&#x60;.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceAttributesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val resourceId : kotlin.String = resourceId_example // kotlin.String | Either the unique id of the resource, or the URL-friendly key of the resource (i.e: the \"slug\").
-val attributeId : kotlin.String = attributeId_example // kotlin.String | Either the unique id of the attribute, or the URL-friendly key of the attribute (i.e: the \"slug\").
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    apiInstance.deleteResourceAttribute(projId, envId, resourceId, attributeId, page, perPage)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceAttributesApi#deleteResourceAttribute")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceAttributesApi#deleteResourceAttribute")
-    e.printStackTrace()
-}
+```kotlin
+fun deleteResourceAttribute(
+    projId: String,
+    envId: String,
+    resourceId: String,
+    attributeId: String,
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+)
 ```
 
 ### Parameters
@@ -115,9 +85,7 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -125,34 +93,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="getResourceAttribute"></a>
-# **getResourceAttribute**
-> ResourceAttributeRead getResourceAttribute(projId, envId, resourceId, attributeId)
-
+## `getResourceAttribute`
 Get Resource Attribute
 
 Gets a single attribute defined on the resource, if such attribute exists.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceAttributesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val resourceId : kotlin.String = resourceId_example // kotlin.String | Either the unique id of the resource, or the URL-friendly key of the resource (i.e: the \"slug\").
-val attributeId : kotlin.String = attributeId_example // kotlin.String | Either the unique id of the attribute, or the URL-friendly key of the attribute (i.e: the \"slug\").
-try {
-    val result : ResourceAttributeRead = apiInstance.getResourceAttribute(projId, envId, resourceId, attributeId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceAttributesApi#getResourceAttribute")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceAttributesApi#getResourceAttribute")
-    e.printStackTrace()
-}
+```kotlin
+fun getResourceAttribute(
+    projId: String,
+    envId: String,
+    resourceId: String,
+    attributeId: String,
+): ResourceAttributeRead
 ```
 
 ### Parameters
@@ -170,9 +124,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -180,35 +132,21 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="listResourceAttributes"></a>
-# **listResourceAttributes**
-> kotlin.collections.List&lt;ResourceAttributeRead&gt; listResourceAttributes(projId, envId, resourceId, page, perPage)
-
+## `listResourceAttributes`
 List Resource Attributes
 
 Lists all the attributes defined on the resource.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceAttributesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val resourceId : kotlin.String = resourceId_example // kotlin.String | Either the unique id of the resource, or the URL-friendly key of the resource (i.e: the \"slug\").
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    val result : kotlin.collections.List<ResourceAttributeRead> = apiInstance.listResourceAttributes(projId, envId, resourceId, page, perPage)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceAttributesApi#listResourceAttributes")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceAttributesApi#listResourceAttributes")
-    e.printStackTrace()
-}
+```kotlin
+fun listResourceAttributes(
+    projId: String,
+    envId: String,
+    resourceId: String,
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+): List<ResourceAttributeRead>
 ```
 
 ### Parameters
@@ -227,9 +165,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -237,35 +173,21 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="updateResourceAttribute"></a>
-# **updateResourceAttribute**
-> ResourceAttributeRead updateResourceAttribute(projId, envId, resourceId, attributeId, resourceAttributeUpdate)
-
+## `updateResourceAttribute`
 Update Resource Attribute
 
 Partially updates the attribute defined on a resource. Fields that will be provided will be completely overwritten.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ResourceAttributesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val resourceId : kotlin.String = resourceId_example // kotlin.String | Either the unique id of the resource, or the URL-friendly key of the resource (i.e: the \"slug\").
-val attributeId : kotlin.String = attributeId_example // kotlin.String | Either the unique id of the attribute, or the URL-friendly key of the attribute (i.e: the \"slug\").
-val resourceAttributeUpdate : ResourceAttributeUpdate =  // ResourceAttributeUpdate | 
-try {
-    val result : ResourceAttributeRead = apiInstance.updateResourceAttribute(projId, envId, resourceId, attributeId, resourceAttributeUpdate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ResourceAttributesApi#updateResourceAttribute")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ResourceAttributesApi#updateResourceAttribute")
-    e.printStackTrace()
-}
+```kotlin
+fun updateResourceAttribute(
+    projId: String,
+    envId: String,
+    resourceId: String,
+    attributeId: String,
+    resourceAttributeUpdate: ResourceAttributeUpdate,
+): ResourceAttributeRead
 ```
 
 ### Parameters
@@ -284,12 +206,9 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
  - **Accept**: application/json
-

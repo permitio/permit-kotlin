@@ -4,17 +4,17 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**java.util.UUID**](java.util.UUID.md) |  | 
+**id** | **java.util.UUID** |  |
 **action** | **kotlin.String** |  | 
-**timestamp** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) |  | 
+**timestamp** | **java.time.OffsetDateTime** |  |
 **query** | **kotlin.String** |  | 
-**pdpConfigId** | [**java.util.UUID**](java.util.UUID.md) |  | 
-**envId** | [**java.util.UUID**](java.util.UUID.md) |  | 
-**projectId** | [**java.util.UUID**](java.util.UUID.md) |  | 
-**orgId** | [**java.util.UUID**](java.util.UUID.md) |  | 
-**input** | [**kotlin.Any**](.md) |  |  [optional]
-**result** | [**kotlin.Any**](.md) |  |  [optional]
-**context** | [**kotlin.Any**](.md) |  |  [optional]
+**pdpConfigId** | **java.util.UUID** |  |
+**envId** | **java.util.UUID** |  |
+**projectId** | **java.util.UUID** |  |
+**orgId** | **java.util.UUID** |  |
+**input** | **kotlin.Any** |  |  [optional]
+**result** | **kotlin.Any** |  |  [optional]
+**context** | **kotlin.Any** |  |  [optional]
 **userKey** | **kotlin.String** |  |  [optional]
 **userEmail** | **kotlin.String** |  |  [optional]
 **userName** | **kotlin.String** |  |  [optional]
@@ -22,6 +22,3 @@ Name | Type | Description | Notes
 **tenant** | **kotlin.String** |  |  [optional]
 **decision** | **kotlin.Boolean** |  |  [optional]
 **reason** | **kotlin.String** |  |  [optional]
-
-
-

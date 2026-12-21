@@ -1,6 +1,6 @@
 # RolesApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -14,36 +14,21 @@ Method | HTTP request | Description
 [**removePermissionsFromRole**](RolesApi.md#removePermissionsFromRole) | **DELETE** /v2/schema/{proj_id}/{env_id}/roles/{role_id}/permissions | Remove Permissions From Role
 [**updateRole**](RolesApi.md#updateRole) | **PATCH** /v2/schema/{proj_id}/{env_id}/roles/{role_id} | Update Role
 
-
 <a name="addParentRole"></a>
-# **addParentRole**
-> RoleRead addParentRole(projId, envId, roleId, parentRoleId)
-
+## `addParentRole`
 Add Parent Role
 
 This endpoint is part of the role hierarchy feature.  Makes role with id &#x60;role_id&#x60; extend the role with id &#x60;parent_role_id&#x60;. In other words, &#x60;role_id&#x60; will automatically be assigned any permissions that are granted to &#x60;parent_role_id&#x60;.  We can say the &#x60;role_id&#x60; **extends** &#x60;parent_role_id&#x60; or **inherits** from &#x60;parent_role_id&#x60;.  If &#x60;role_id&#x60; is already an ancestor of &#x60;parent_role_id&#x60;, the request will fail with HTTP 400 to prevent a cycle in the role hierarchy.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = RolesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val roleId : kotlin.String = roleId_example // kotlin.String | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-val parentRoleId : kotlin.String = parentRoleId_example // kotlin.String | Either the unique id of the parent role, or the URL-friendly key of the parent role (i.e: the \"slug\").
-try {
-    val result : RoleRead = apiInstance.addParentRole(projId, envId, roleId, parentRoleId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling RolesApi#addParentRole")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling RolesApi#addParentRole")
-    e.printStackTrace()
-}
+```kotlin
+fun addParentRole(
+    projId: String,
+    envId: String,
+    roleId: String,
+    parentRoleId: String,
+): RoleRead
 ```
 
 ### Parameters
@@ -61,9 +46,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -71,34 +54,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="assignPermissionsToRole"></a>
-# **assignPermissionsToRole**
-> RoleRead assignPermissionsToRole(projId, envId, roleId, addRolePermissions)
-
+## `assignPermissionsToRole`
 Assign Permissions To Role
 
 Assign permissions to role.  If some of the permissions specified are already unassigned, will skip them.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = RolesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val roleId : kotlin.String = roleId_example // kotlin.String | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-val addRolePermissions : AddRolePermissions =  // AddRolePermissions | 
-try {
-    val result : RoleRead = apiInstance.assignPermissionsToRole(projId, envId, roleId, addRolePermissions)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling RolesApi#assignPermissionsToRole")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling RolesApi#assignPermissionsToRole")
-    e.printStackTrace()
-}
+```kotlin
+fun assignPermissionsToRole(
+    projId: String,
+    envId: String,
+    roleId: String,
+    addRolePermissions: AddRolePermissions,
+): RoleRead
 ```
 
 ### Parameters
@@ -116,9 +85,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -126,33 +93,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="createRole"></a>
-# **createRole**
-> RoleRead createRole(projId, envId, roleCreate)
-
+## `createRole`
 Create Role
 
 Creates a new tenant role.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = RolesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val roleCreate : RoleCreate =  // RoleCreate | 
-try {
-    val result : RoleRead = apiInstance.createRole(projId, envId, roleCreate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling RolesApi#createRole")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling RolesApi#createRole")
-    e.printStackTrace()
-}
+```kotlin
+fun createRole(
+    projId: String,
+    envId: String,
+    roleCreate: RoleCreate,
+): RoleRead
 ```
 
 ### Parameters
@@ -169,9 +122,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -179,32 +130,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="deleteRole"></a>
-# **deleteRole**
-> deleteRole(projId, envId, roleId)
-
+## `deleteRole`
 Delete Role
 
 Deletes a tenant role and all its related data. This includes any permissions granted to said role.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = RolesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val roleId : kotlin.String = roleId_example // kotlin.String | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-try {
-    apiInstance.deleteRole(projId, envId, roleId)
-} catch (e: ClientException) {
-    println("4xx response calling RolesApi#deleteRole")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling RolesApi#deleteRole")
-    e.printStackTrace()
-}
+```kotlin
+fun deleteRole(
+    projId: String,
+    envId: String,
+    roleId: String,
+)
 ```
 
 ### Parameters
@@ -221,9 +159,7 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -231,33 +167,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="getRole"></a>
-# **getRole**
-> RoleRead getRole(projId, envId, roleId)
-
+## `getRole`
 Get Role
 
 Gets a single tenant role, if such role exists.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = RolesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val roleId : kotlin.String = roleId_example // kotlin.String | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-try {
-    val result : RoleRead = apiInstance.getRole(projId, envId, roleId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling RolesApi#getRole")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling RolesApi#getRole")
-    e.printStackTrace()
-}
+```kotlin
+fun getRole(
+    projId: String,
+    envId: String,
+    roleId: String,
+): RoleRead
 ```
 
 ### Parameters
@@ -274,9 +196,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -284,34 +204,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="listRoles"></a>
-# **listRoles**
-> kotlin.collections.List&lt;RoleRead&gt; listRoles(projId, envId, page, perPage)
-
+## `listRoles`
 List Roles
 
 Lists all tenant roles.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = RolesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    val result : kotlin.collections.List<RoleRead> = apiInstance.listRoles(projId, envId, page, perPage)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling RolesApi#listRoles")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling RolesApi#listRoles")
-    e.printStackTrace()
-}
+```kotlin
+fun listRoles(
+    projId: String,
+    envId: String,
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+): List<RoleRead>
 ```
 
 ### Parameters
@@ -329,9 +235,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -339,34 +243,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="removeParentRole"></a>
-# **removeParentRole**
-> RoleRead removeParentRole(projId, envId, roleId, parentRoleId)
-
+## `removeParentRole`
 Remove Parent Role
 
 This endpoint is part of the role hierarchy feature.  Removes &#x60;parent_role_id&#x60; from the list of parent roles of role with id &#x60;role_id&#x60;. In other words, &#x60;role_id&#x60; will no longer be automatically assigned permissions that are granted to &#x60;parent_role_id&#x60;.  We can say the &#x60;role_id&#x60; **not longer extends** &#x60;parent_role_id&#x60; or **no longer inherits** from &#x60;parent_role_id&#x60;.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = RolesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val roleId : kotlin.String = roleId_example // kotlin.String | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-val parentRoleId : kotlin.String = parentRoleId_example // kotlin.String | Either the unique id of the parent role, or the URL-friendly key of the parent role (i.e: the \"slug\").
-try {
-    val result : RoleRead = apiInstance.removeParentRole(projId, envId, roleId, parentRoleId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling RolesApi#removeParentRole")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling RolesApi#removeParentRole")
-    e.printStackTrace()
-}
+```kotlin
+fun removeParentRole(
+    projId: String,
+    envId: String,
+    roleId: String,
+    parentRoleId: String,
+): RoleRead
 ```
 
 ### Parameters
@@ -384,9 +274,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -394,34 +282,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="removePermissionsFromRole"></a>
-# **removePermissionsFromRole**
-> RoleRead removePermissionsFromRole(projId, envId, roleId, removeRolePermissions)
-
+## `removePermissionsFromRole`
 Remove Permissions From Role
 
 Remove permissions from role.  If some of the permissions specified are already unassigned, will skip them.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = RolesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val roleId : kotlin.String = roleId_example // kotlin.String | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-val removeRolePermissions : RemoveRolePermissions =  // RemoveRolePermissions | 
-try {
-    val result : RoleRead = apiInstance.removePermissionsFromRole(projId, envId, roleId, removeRolePermissions)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling RolesApi#removePermissionsFromRole")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling RolesApi#removePermissionsFromRole")
-    e.printStackTrace()
-}
+```kotlin
+fun removePermissionsFromRole(
+    projId: String,
+    envId: String,
+    roleId: String,
+    removeRolePermissions: RemoveRolePermissions,
+): RoleRead
 ```
 
 ### Parameters
@@ -439,9 +313,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -449,34 +321,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="updateRole"></a>
-# **updateRole**
-> RoleRead updateRole(projId, envId, roleId, roleUpdate)
-
+## `updateRole`
 Update Role
 
 Partially updates a tenant role. Fields that will be provided will be completely overwritten.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = RolesApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val roleId : kotlin.String = roleId_example // kotlin.String | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-val roleUpdate : RoleUpdate =  // RoleUpdate | 
-try {
-    val result : RoleRead = apiInstance.updateRole(projId, envId, roleId, roleUpdate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling RolesApi#updateRole")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling RolesApi#updateRole")
-    e.printStackTrace()
-}
+```kotlin
+fun updateRole(
+    projId: String,
+    envId: String,
+    roleId: String,
+    roleUpdate: RoleUpdate,
+): RoleRead
 ```
 
 ### Parameters
@@ -494,12 +352,9 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
  - **Accept**: application/json
-

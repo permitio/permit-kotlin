@@ -4,11 +4,8 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**java.util.UUID**](java.util.UUID.md) |  | 
+**id** | **java.util.UUID** |  |
 **key** | **kotlin.String** |  | 
-**createdAt** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) |  | 
-**updatedAt** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) |  | 
+**createdAt** | **java.time.OffsetDateTime** |  |
+**updatedAt** | **java.time.OffsetDateTime** |  |
 **name** | **kotlin.String** |  |  [optional]
-
-
-
