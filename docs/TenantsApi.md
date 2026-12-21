@@ -1,6 +1,6 @@
 # TenantsApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -12,35 +12,20 @@ Method | HTTP request | Description
 [**listTenants**](TenantsApi.md#listTenants) | **GET** /v2/facts/{proj_id}/{env_id}/tenants | List Tenants
 [**updateTenant**](TenantsApi.md#updateTenant) | **PATCH** /v2/facts/{proj_id}/{env_id}/tenants/{tenant_id} | Update Tenant
 
-
 <a name="createTenant"></a>
-# **createTenant**
-> TenantRead createTenant(projId, envId, tenantCreate)
-
+## `createTenant`
 Create Tenant
 
 Creates a new tenant inside the Permit.io system.  If the tenant is already created: will return 200 instead of 201, and will return the existing tenant object in the response body.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = TenantsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val tenantCreate : TenantCreate =  // TenantCreate | 
-try {
-    val result : TenantRead = apiInstance.createTenant(projId, envId, tenantCreate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling TenantsApi#createTenant")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling TenantsApi#createTenant")
-    e.printStackTrace()
-}
+```kotlin
+fun createTenant(
+    projId: String,
+    envId: String,
+    tenantCreate: TenantCreate,
+): TenantRead
 ```
 
 ### Parameters
@@ -57,9 +42,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -67,32 +50,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="deleteTenant"></a>
-# **deleteTenant**
-> deleteTenant(projId, envId, tenantId)
-
+## `deleteTenant`
 Delete Tenant
 
 Deletes the tenant and all its related data.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = TenantsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val tenantId : kotlin.String = tenantId_example // kotlin.String | Either the unique id of the tenant, or the URL-friendly key of the tenant (i.e: the \"slug\").
-try {
-    apiInstance.deleteTenant(projId, envId, tenantId)
-} catch (e: ClientException) {
-    println("4xx response calling TenantsApi#deleteTenant")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling TenantsApi#deleteTenant")
-    e.printStackTrace()
-}
+```kotlin
+fun deleteTenant(
+    projId: String,
+    envId: String,
+    tenantId: String,
+)
 ```
 
 ### Parameters
@@ -109,9 +79,7 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -119,33 +87,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="deleteTenantUser"></a>
-# **deleteTenantUser**
-> deleteTenantUser(projId, envId, tenantId, userId)
-
+## `deleteTenantUser`
 Delete Tenant User
 
 Deletes a user under a tenant.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = TenantsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val tenantId : kotlin.String = tenantId_example // kotlin.String | Either the unique id of the tenant, or the URL-friendly key of the tenant (i.e: the \"slug\").
-val userId : kotlin.String = userId_example // kotlin.String | Either the unique id of the user, or the URL-friendly key of the user (i.e: the \"slug\").
-try {
-    apiInstance.deleteTenantUser(projId, envId, tenantId, userId)
-} catch (e: ClientException) {
-    println("4xx response calling TenantsApi#deleteTenantUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling TenantsApi#deleteTenantUser")
-    e.printStackTrace()
-}
+```kotlin
+fun deleteTenantUser(
+    projId: String,
+    envId: String,
+    tenantId: String,
+    userId: String,
+)
 ```
 
 ### Parameters
@@ -163,9 +118,7 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -173,33 +126,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="getTenant"></a>
-# **getTenant**
-> TenantRead getTenant(projId, envId, tenantId)
-
+## `getTenant`
 Get Tenant
 
 Gets a tenant, if such tenant exists. Otherwise returns 404.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = TenantsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val tenantId : kotlin.String = tenantId_example // kotlin.String | Either the unique id of the tenant, or the URL-friendly key of the tenant (i.e: the \"slug\").
-try {
-    val result : TenantRead = apiInstance.getTenant(projId, envId, tenantId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling TenantsApi#getTenant")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling TenantsApi#getTenant")
-    e.printStackTrace()
-}
+```kotlin
+fun getTenant(
+    projId: String,
+    envId: String,
+    tenantId: String,
+): TenantRead
 ```
 
 ### Parameters
@@ -216,9 +155,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -226,34 +163,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="listTenantUsers"></a>
-# **listTenantUsers**
-> PaginatedResultUserRead listTenantUsers(projId, tenantId, envId, search, page, perPage)
-
+## `listTenantUsers`
 List Tenant Users
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = TenantsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val tenantId : kotlin.String = tenantId_example // kotlin.String | Either the unique id of the tenant, or the URL-friendly key of the tenant (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val search : kotlin.String = search_example // kotlin.String | Text search for the email field
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    val result : PaginatedResultUserRead = apiInstance.listTenantUsers(projId, tenantId, envId, search, page, perPage)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling TenantsApi#listTenantUsers")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling TenantsApi#listTenantUsers")
-    e.printStackTrace()
-}
+```kotlin
+fun listTenantUsers(
+    projId: String,
+    tenantId: String,
+    envId: String,
+    search: String? = null,
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+): PaginatedResultUserRead
 ```
 
 ### Parameters
@@ -273,9 +196,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -283,35 +204,21 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="listTenants"></a>
-# **listTenants**
-> kotlin.collections.List&lt;TenantRead&gt; listTenants(projId, envId, search, page, perPage)
-
+## `listTenants`
 List Tenants
 
 Lists all the tenants defined within an environment.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = TenantsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val search : kotlin.String = search_example // kotlin.String | Text search for the tenant name or key
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    val result : kotlin.collections.List<TenantRead> = apiInstance.listTenants(projId, envId, search, page, perPage)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling TenantsApi#listTenants")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling TenantsApi#listTenants")
-    e.printStackTrace()
-}
+```kotlin
+fun listTenants(
+    projId: String,
+    envId: String,
+    search: String? = null,
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+): List<TenantRead>
 ```
 
 ### Parameters
@@ -330,9 +237,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -340,34 +245,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="updateTenant"></a>
-# **updateTenant**
-> TenantRead updateTenant(projId, envId, tenantId, tenantUpdate)
-
+## `updateTenant`
 Update Tenant
 
 Partially updates the tenant definition. Fields that will be provided will be completely overwritten.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = TenantsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val tenantId : kotlin.String = tenantId_example // kotlin.String | Either the unique id of the tenant, or the URL-friendly key of the tenant (i.e: the \"slug\").
-val tenantUpdate : TenantUpdate =  // TenantUpdate | 
-try {
-    val result : TenantRead = apiInstance.updateTenant(projId, envId, tenantId, tenantUpdate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling TenantsApi#updateTenant")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling TenantsApi#updateTenant")
-    e.printStackTrace()
-}
+```kotlin
+fun updateTenant(
+    projId: String,
+    envId: String,
+    tenantId: String,
+    tenantUpdate: TenantUpdate,
+): TenantRead
 ```
 
 ### Parameters
@@ -385,12 +276,9 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
  - **Accept**: application/json
-

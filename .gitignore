@@ -1,0 +1,31 @@
+# IDEs and local build products
+.gradle/
+.kotlin/
+.idea/
+*.iml
+*.class
+*.log
+*.hprof
+.DS_Store
+/build/
+/out/
+local.properties
+
+# Workflow tooling
+node_modules/
+slack-previews/
+coverage/
+
+# Local configuration and credentials
+.env*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.tfstate*
+credentials*.json
+.npmrc
+.pypirc

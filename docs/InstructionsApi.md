@@ -1,39 +1,24 @@
 # InstructionsApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**listLanguageInstructions**](InstructionsApi.md#listLanguageInstructions) | **GET** /v2/{proj_id}/{env_id}/get_instructions | List Language Instructions
 
-
 <a name="listLanguageInstructions"></a>
-# **listLanguageInstructions**
-> kotlin.collections.List&lt;LanguageInstructions&gt; listLanguageInstructions(projId, envId)
-
+## `listLanguageInstructions`
 List Language Instructions
 
 Lists pending organization invites
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = InstructionsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-try {
-    val result : kotlin.collections.List<LanguageInstructions> = apiInstance.listLanguageInstructions(projId, envId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling InstructionsApi#listLanguageInstructions")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling InstructionsApi#listLanguageInstructions")
-    e.printStackTrace()
-}
+```kotlin
+fun listLanguageInstructions(
+    projId: String,
+    envId: String,
+): List<LanguageInstructions>
 ```
 
 ### Parameters
@@ -49,12 +34,9 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
-

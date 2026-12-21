@@ -1,6 +1,6 @@
 # UsersElementsDataApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -12,37 +12,22 @@ Method | HTTP request | Description
 [**elementsUnassignRoleFromUser**](UsersElementsDataApi.md#elementsUnassignRoleFromUser) | **DELETE** /v2/elements/{proj_id}/{env_id}/config/{elements_config_id}/data/users/{user_id}/roles | Unassign role from user
 [**setConfigActive**](UsersElementsDataApi.md#setConfigActive) | **POST** /v2/elements/{proj_id}/{env_id}/config/{elements_config_id}/data/active | Set Config Active
 
-
 <a name="elementsAssignRoleToUser"></a>
-# **elementsAssignRoleToUser**
-> RoleAssignmentRead elementsAssignRoleToUser(projId, envId, elementsConfigId, userId, elementsUserRoleCreate)
-
+## `elementsAssignRoleToUser`
 Assign role to user
 
 Assigns a role to the user within the tenant.  The tenant defines the scope of the assignment. In other words, the role is effective only within the tenant.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersElementsDataApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val elementsConfigId : kotlin.String = elementsConfigId_example // kotlin.String | Either the unique id of the elements_config, or the URL-friendly key of the elements_config (i.e: the \"slug\").
-val userId : kotlin.String = userId_example // kotlin.String | Either the unique id of the user, or the URL-friendly key of the user (i.e: the \"slug\").
-val elementsUserRoleCreate : ElementsUserRoleCreate =  // ElementsUserRoleCreate | 
-try {
-    val result : RoleAssignmentRead = apiInstance.elementsAssignRoleToUser(projId, envId, elementsConfigId, userId, elementsUserRoleCreate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling UsersElementsDataApi#elementsAssignRoleToUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersElementsDataApi#elementsAssignRoleToUser")
-    e.printStackTrace()
-}
+```kotlin
+fun elementsAssignRoleToUser(
+    projId: String,
+    envId: String,
+    elementsConfigId: String,
+    userId: String,
+    elementsUserRoleCreate: ElementsUserRoleCreate,
+): RoleAssignmentRead
 ```
 
 ### Parameters
@@ -61,9 +46,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -71,34 +54,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="elementsCreateUser"></a>
-# **elementsCreateUser**
-> UserRead elementsCreateUser(projId, envId, elementsConfigId, elementsUserCreate)
-
+## `elementsCreateUser`
 Create user
 
 Creates a new user inside the Permit.io system, from that point forward you may run permission checks on that user.  If the user is already created: will return 200 instead of 201, and will return the existing user object in the response body.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersElementsDataApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val elementsConfigId : kotlin.String = elementsConfigId_example // kotlin.String | Either the unique id of the elements_config, or the URL-friendly key of the elements_config (i.e: the \"slug\").
-val elementsUserCreate : ElementsUserCreate =  // ElementsUserCreate | 
-try {
-    val result : UserRead = apiInstance.elementsCreateUser(projId, envId, elementsConfigId, elementsUserCreate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling UsersElementsDataApi#elementsCreateUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersElementsDataApi#elementsCreateUser")
-    e.printStackTrace()
-}
+```kotlin
+fun elementsCreateUser(
+    projId: String,
+    envId: String,
+    elementsConfigId: String,
+    elementsUserCreate: ElementsUserCreate,
+): UserRead
 ```
 
 ### Parameters
@@ -116,9 +85,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -126,31 +93,18 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="elementsDeleteUser"></a>
-# **elementsDeleteUser**
-> elementsDeleteUser(projId, envId, elementsConfigId, userId)
-
+## `elementsDeleteUser`
 Delete user
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersElementsDataApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val elementsConfigId : kotlin.String = elementsConfigId_example // kotlin.String | Either the unique id of the elements_config, or the URL-friendly key of the elements_config (i.e: the \"slug\").
-val userId : kotlin.String = userId_example // kotlin.String | Either the unique id of the user, or the URL-friendly key of the user (i.e: the \"slug\").
-try {
-    apiInstance.elementsDeleteUser(projId, envId, elementsConfigId, userId)
-} catch (e: ClientException) {
-    println("4xx response calling UsersElementsDataApi#elementsDeleteUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersElementsDataApi#elementsDeleteUser")
-    e.printStackTrace()
-}
+```kotlin
+fun elementsDeleteUser(
+    projId: String,
+    envId: String,
+    elementsConfigId: String,
+    userId: String,
+)
 ```
 
 ### Parameters
@@ -168,9 +122,7 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -178,36 +130,22 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="elementsListRoles"></a>
-# **elementsListRoles**
-> kotlin.collections.List&lt;ElementsRoleRead&gt; elementsListRoles(projId, envId, elementsConfigId, search, page, perPage)
-
+## `elementsListRoles`
 List roles
 
 Lists all the users defined within an environment.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersElementsDataApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val elementsConfigId : kotlin.String = elementsConfigId_example // kotlin.String | Either the unique id of the elements_config, or the URL-friendly key of the elements_config (i.e: the \"slug\").
-val search : kotlin.String = search_example // kotlin.String | Text search for the email field
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    val result : kotlin.collections.List<ElementsRoleRead> = apiInstance.elementsListRoles(projId, envId, elementsConfigId, search, page, perPage)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling UsersElementsDataApi#elementsListRoles")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersElementsDataApi#elementsListRoles")
-    e.printStackTrace()
-}
+```kotlin
+fun elementsListRoles(
+    projId: String,
+    envId: String,
+    elementsConfigId: String,
+    search: String? = null,
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+): List<ElementsRoleRead>
 ```
 
 ### Parameters
@@ -227,9 +165,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -237,36 +173,22 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="elementsListUsers"></a>
-# **elementsListUsers**
-> PaginatedResultUserRead elementsListUsers(projId, envId, elementsConfigId, search, page, perPage)
-
+## `elementsListUsers`
 List users
 
 Lists all the users defined within an environment.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersElementsDataApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val elementsConfigId : kotlin.String = elementsConfigId_example // kotlin.String | Either the unique id of the elements_config, or the URL-friendly key of the elements_config (i.e: the \"slug\").
-val search : kotlin.String = search_example // kotlin.String | Text search for the email field
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    val result : PaginatedResultUserRead = apiInstance.elementsListUsers(projId, envId, elementsConfigId, search, page, perPage)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling UsersElementsDataApi#elementsListUsers")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersElementsDataApi#elementsListUsers")
-    e.printStackTrace()
-}
+```kotlin
+fun elementsListUsers(
+    projId: String,
+    envId: String,
+    elementsConfigId: String,
+    search: String? = null,
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+): PaginatedResultUserRead
 ```
 
 ### Parameters
@@ -286,9 +208,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -296,34 +216,21 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="elementsUnassignRoleFromUser"></a>
-# **elementsUnassignRoleFromUser**
-> elementsUnassignRoleFromUser(projId, envId, elementsConfigId, userId, elementsUserRoleRemove)
-
+## `elementsUnassignRoleFromUser`
 Unassign role from user
 
 Unassigns the role from the user within the tenant.  The tenant defines the scope of the assignment. In other words, the role is effective only within the tenant.  If the role is not actually assigned, will return 404.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersElementsDataApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val elementsConfigId : kotlin.String = elementsConfigId_example // kotlin.String | Either the unique id of the elements_config, or the URL-friendly key of the elements_config (i.e: the \"slug\").
-val userId : kotlin.String = userId_example // kotlin.String | Either the unique id of the user, or the URL-friendly key of the user (i.e: the \"slug\").
-val elementsUserRoleRemove : ElementsUserRoleRemove =  // ElementsUserRoleRemove | 
-try {
-    apiInstance.elementsUnassignRoleFromUser(projId, envId, elementsConfigId, userId, elementsUserRoleRemove)
-} catch (e: ClientException) {
-    println("4xx response calling UsersElementsDataApi#elementsUnassignRoleFromUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersElementsDataApi#elementsUnassignRoleFromUser")
-    e.printStackTrace()
-}
+```kotlin
+fun elementsUnassignRoleFromUser(
+    projId: String,
+    envId: String,
+    elementsConfigId: String,
+    userId: String,
+    elementsUserRoleRemove: ElementsUserRoleRemove,
+)
 ```
 
 ### Parameters
@@ -342,9 +249,7 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -352,32 +257,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="setConfigActive"></a>
-# **setConfigActive**
-> setConfigActive(elementsConfigId, projId, envId)
-
+## `setConfigActive`
 Set Config Active
 
 Updates the embed_config.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersElementsDataApi()
-val elementsConfigId : kotlin.String = elementsConfigId_example // kotlin.String | Either the unique id of the elements_config, or the URL-friendly key of the elements_config (i.e: the \"slug\").
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-try {
-    apiInstance.setConfigActive(elementsConfigId, projId, envId)
-} catch (e: ClientException) {
-    println("4xx response calling UsersElementsDataApi#setConfigActive")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersElementsDataApi#setConfigActive")
-    e.printStackTrace()
-}
+```kotlin
+fun setConfigActive(
+    elementsConfigId: String,
+    projId: String,
+    envId: String,
+)
 ```
 
 ### Parameters
@@ -394,12 +286,9 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
-

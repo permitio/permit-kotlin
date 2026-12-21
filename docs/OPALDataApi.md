@@ -1,6 +1,6 @@
 # OPALDataApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -9,34 +9,19 @@ Method | HTTP request | Description
 [**getDataForSetRule**](OPALDataApi.md#getDataForSetRule) | **GET** /v2/internal/opal_data/{org_id}/{proj_id}/{env_id}/condition_set_rules/{user_set_id}/{resource_set_id} | Get Data For Set Rule
 [**getDataForUser**](OPALDataApi.md#getDataForUser) | **GET** /v2/internal/opal_data/{org_id}/{proj_id}/{env_id}/users/{user_id} | Get Data For User
 
-
 <a name="getAllData"></a>
-# **getAllData**
-> FullData getAllData(orgId, projId, envId, internalUpdateCache)
-
+## `getAllData`
 Get All Data
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = OPALDataApi()
-val orgId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Either the unique id of the organization, or the URL-friendly key of the organization (i.e: the \"slug\").
-val projId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val internalUpdateCache : kotlin.Boolean = true // kotlin.Boolean | 
-try {
-    val result : FullData = apiInstance.getAllData(orgId, projId, envId, internalUpdateCache)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling OPALDataApi#getAllData")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling OPALDataApi#getAllData")
-    e.printStackTrace()
-}
+```kotlin
+fun getAllData(
+    orgId: java.util.UUID,
+    projId: java.util.UUID,
+    envId: java.util.UUID,
+    internalUpdateCache: kotlin.Boolean? = false,
+): FullData
 ```
 
 ### Parameters
@@ -54,9 +39,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -64,32 +47,18 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="getDataForRole"></a>
-# **getDataForRole**
-> RoleData getDataForRole(orgId, projId, envId, roleId)
-
+## `getDataForRole`
 Get Data For Role
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = OPALDataApi()
-val orgId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Either the unique id of the organization, or the URL-friendly key of the organization (i.e: the \"slug\").
-val projId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val roleId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
-try {
-    val result : RoleData = apiInstance.getDataForRole(orgId, projId, envId, roleId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling OPALDataApi#getDataForRole")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling OPALDataApi#getDataForRole")
-    e.printStackTrace()
-}
+```kotlin
+fun getDataForRole(
+    orgId: java.util.UUID,
+    projId: java.util.UUID,
+    envId: java.util.UUID,
+    roleId: java.util.UUID,
+): RoleData
 ```
 
 ### Parameters
@@ -107,9 +76,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -117,35 +84,21 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="getDataForSetRule"></a>
-# **getDataForSetRule**
-> kotlin.collections.Map&lt;kotlin.String, kotlin.collections.List&lt;kotlin.String&gt;&gt; getDataForSetRule(orgId, projId, envId, userSetId, resourceSetId)
-
+## `getDataForSetRule`
 Get Data For Set Rule
 
 return permission assignment data between user sets and resource sets (i.e: condition set rules data)
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = OPALDataApi()
-val orgId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Either the unique id of the organization, or the URL-friendly key of the organization (i.e: the \"slug\").
-val projId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val userSetId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
-val resourceSetId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
-try {
-    val result : kotlin.collections.Map<kotlin.String, kotlin.collections.List<kotlin.String>> = apiInstance.getDataForSetRule(orgId, projId, envId, userSetId, resourceSetId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling OPALDataApi#getDataForSetRule")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling OPALDataApi#getDataForSetRule")
-    e.printStackTrace()
-}
+```kotlin
+fun getDataForSetRule(
+    orgId: java.util.UUID,
+    projId: java.util.UUID,
+    envId: java.util.UUID,
+    userSetId: java.util.UUID,
+    resourceSetId: java.util.UUID,
+): Map<String, List<String>>
 ```
 
 ### Parameters
@@ -164,9 +117,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -174,32 +125,18 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="getDataForUser"></a>
-# **getDataForUser**
-> UserData getDataForUser(orgId, projId, envId, userId)
-
+## `getDataForUser`
 Get Data For User
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = OPALDataApi()
-val orgId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Either the unique id of the organization, or the URL-friendly key of the organization (i.e: the \"slug\").
-val projId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val userId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
-try {
-    val result : UserData = apiInstance.getDataForUser(orgId, projId, envId, userId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling OPALDataApi#getDataForUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling OPALDataApi#getDataForUser")
-    e.printStackTrace()
-}
+```kotlin
+fun getDataForUser(
+    orgId: java.util.UUID,
+    projId: java.util.UUID,
+    envId: java.util.UUID,
+    userId: java.util.UUID,
+): UserData
 ```
 
 ### Parameters
@@ -217,12 +154,9 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
-

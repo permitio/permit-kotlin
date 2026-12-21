@@ -4,8 +4,5 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**pdpInstanceId** | [**java.util.UUID**](java.util.UUID.md) |  | 
-**state** | [**PDPState**](PDPState.md) |  | 
-
-
-
+**pdpInstanceId** | **java.util.UUID** |  |
+**state** | [**PDPState**](PDPState.md) |  |

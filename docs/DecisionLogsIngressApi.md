@@ -1,44 +1,28 @@
 # DecisionLogsIngressApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**insertOpaDecisionLogs**](DecisionLogsIngressApi.md#insertOpaDecisionLogs) | **POST** /v2/decision-logs/ingress | OPA Decision Logs Ingress
 
-
 <a name="insertOpaDecisionLogs"></a>
-# **insertOpaDecisionLogs**
-> insertOpaDecisionLogs(requestBody)
-
+## `insertOpaDecisionLogs`
 OPA Decision Logs Ingress
 
 This ingress endpoint captures OPA decision logs.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = DecisionLogsIngressApi()
-val requestBody : kotlin.collections.List<kotlin.Any> =  // kotlin.collections.List<kotlin.Any> | 
-try {
-    apiInstance.insertOpaDecisionLogs(requestBody)
-} catch (e: ClientException) {
-    println("4xx response calling DecisionLogsIngressApi#insertOpaDecisionLogs")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling DecisionLogsIngressApi#insertOpaDecisionLogs")
-    e.printStackTrace()
-}
+```kotlin
+fun insertOpaDecisionLogs(requestBody: List<kotlin.Any>)
 ```
 
 ### Parameters
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | [**kotlin.collections.List&lt;kotlin.Any&gt;**](kotlin.Any.md)|  |
+ **requestBody** | **kotlin.collections.List&lt;kotlin.Any&gt;**|  |
 
 ### Return type
 
@@ -46,12 +30,9 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
  - **Accept**: application/json
-

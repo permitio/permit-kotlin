@@ -1,37 +1,20 @@
 # PolicyApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**getOpalDataSources**](PolicyApi.md#getOpalDataSources) | **GET** /v2/opal/data/config | Get Opal Data Sources
 [**getOpalDataSourcesOpalDataConfigGet**](PolicyApi.md#getOpalDataSourcesOpalDataConfigGet) | **GET** /opal/data/config | Get Opal Data Sources
 
-
 <a name="getOpalDataSources"></a>
-# **getOpalDataSources**
-> DataSourceConfig getOpalDataSources(token)
-
+## `getOpalDataSources`
 Get Opal Data Sources
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = PolicyApi()
-val token : kotlin.String = token_example // kotlin.String | 
-try {
-    val result : DataSourceConfig = apiInstance.getOpalDataSources(token)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling PolicyApi#getOpalDataSources")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling PolicyApi#getOpalDataSources")
-    e.printStackTrace()
-}
+```kotlin
+fun getOpalDataSources(token: String? = null): DataSourceConfig
 ```
 
 ### Parameters
@@ -54,29 +37,13 @@ No authorization required
  - **Accept**: application/json
 
 <a name="getOpalDataSourcesOpalDataConfigGet"></a>
-# **getOpalDataSourcesOpalDataConfigGet**
-> DataSourceConfig getOpalDataSourcesOpalDataConfigGet(token)
-
+## `getOpalDataSourcesOpalDataConfigGet`
 Get Opal Data Sources
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = PolicyApi()
-val token : kotlin.String = token_example // kotlin.String | 
-try {
-    val result : DataSourceConfig = apiInstance.getOpalDataSourcesOpalDataConfigGet(token)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling PolicyApi#getOpalDataSourcesOpalDataConfigGet")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling PolicyApi#getOpalDataSourcesOpalDataConfigGet")
-    e.printStackTrace()
-}
+```kotlin
+fun getOpalDataSourcesOpalDataConfigGet(token: String? = null): DataSourceConfig
 ```
 
 ### Parameters
@@ -97,4 +64,3 @@ No authorization required
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
-

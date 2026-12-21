@@ -1,6 +1,6 @@
 # UsersApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -13,36 +13,21 @@ Method | HTTP request | Description
 [**unassignRoleFromUser**](UsersApi.md#unassignRoleFromUser) | **DELETE** /v2/facts/{proj_id}/{env_id}/users/{user_id}/roles | Unassign Role From User
 [**updateUser**](UsersApi.md#updateUser) | **PATCH** /v2/facts/{proj_id}/{env_id}/users/{user_id} | Update User
 
-
 <a name="assignRoleToUser"></a>
-# **assignRoleToUser**
-> RoleAssignmentRead assignRoleToUser(projId, envId, userId, userRoleCreate)
-
+## `assignRoleToUser`
 Assign Role To User
 
 Assigns a role to the user within the tenant.  The tenant defines the scope of the assignment. In other words, the role is effective only within the tenant.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val userId : kotlin.String = userId_example // kotlin.String | Either the unique id of the user, or the URL-friendly key of the user (i.e: the \"slug\").
-val userRoleCreate : UserRoleCreate =  // UserRoleCreate | 
-try {
-    val result : RoleAssignmentRead = apiInstance.assignRoleToUser(projId, envId, userId, userRoleCreate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling UsersApi#assignRoleToUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersApi#assignRoleToUser")
-    e.printStackTrace()
-}
+```kotlin
+fun assignRoleToUser(
+    projId: String,
+    envId: String,
+    userId: String,
+    userRoleCreate: UserRoleCreate,
+): RoleAssignmentRead
 ```
 
 ### Parameters
@@ -60,9 +45,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -70,33 +53,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="createUser"></a>
-# **createUser**
-> UserRead createUser(projId, envId, userCreate)
-
+## `createUser`
 Create User
 
 Creates a new user inside the Permit.io system, from that point forward you may run permission checks on that user.  If the user is already created: will return 200 instead of 201, and will return the existing user object in the response body.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val userCreate : UserCreate =  // UserCreate | 
-try {
-    val result : UserRead = apiInstance.createUser(projId, envId, userCreate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling UsersApi#createUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersApi#createUser")
-    e.printStackTrace()
-}
+```kotlin
+fun createUser(
+    projId: String,
+    envId: String,
+    userCreate: UserCreate,
+): UserRead
 ```
 
 ### Parameters
@@ -113,9 +82,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -123,32 +90,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="deleteUser"></a>
-# **deleteUser**
-> deleteUser(projId, envId, userId)
-
+## `deleteUser`
 Delete User
 
 Deletes the user and all its related data.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val userId : kotlin.String = userId_example // kotlin.String | Either the unique id of the user, or the URL-friendly key of the user (i.e: the \"slug\").
-try {
-    apiInstance.deleteUser(projId, envId, userId)
-} catch (e: ClientException) {
-    println("4xx response calling UsersApi#deleteUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersApi#deleteUser")
-    e.printStackTrace()
-}
+```kotlin
+fun deleteUser(
+    projId: String,
+    envId: String,
+    userId: String,
+)
 ```
 
 ### Parameters
@@ -165,9 +119,7 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -175,33 +127,19 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="getUser"></a>
-# **getUser**
-> UserRead getUser(projId, envId, userId)
-
+## `getUser`
 Get User
 
 Gets a user, if such user exists. Otherwise returns 404.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val userId : kotlin.String = userId_example // kotlin.String | Either the unique id of the user, or the URL-friendly key of the user (i.e: the \"slug\").
-try {
-    val result : UserRead = apiInstance.getUser(projId, envId, userId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling UsersApi#getUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersApi#getUser")
-    e.printStackTrace()
-}
+```kotlin
+fun getUser(
+    projId: String,
+    envId: String,
+    userId: String,
+): UserRead
 ```
 
 ### Parameters
@@ -218,9 +156,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -228,35 +164,21 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="listUsers"></a>
-# **listUsers**
-> PaginatedResultUserRead listUsers(projId, envId, search, page, perPage)
-
+## `listUsers`
 List Users
 
 Lists all the users defined within an environment.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val search : kotlin.String = search_example // kotlin.String | Text search for the email field
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    val result : PaginatedResultUserRead = apiInstance.listUsers(projId, envId, search, page, perPage)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling UsersApi#listUsers")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersApi#listUsers")
-    e.printStackTrace()
-}
+```kotlin
+fun listUsers(
+    projId: String,
+    envId: String,
+    search: String? = null,
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+): PaginatedResultUserRead
 ```
 
 ### Parameters
@@ -275,9 +197,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -285,32 +205,18 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="replaceUser"></a>
-# **replaceUser**
-> UserRead replaceUser(projId, envId, userId, userCreate)
-
+## `replaceUser`
 Replace User
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val userId : kotlin.String = userId_example // kotlin.String | Either the unique id of the user, or the URL-friendly key of the user (i.e: the \"slug\").
-val userCreate : UserCreate =  // UserCreate | 
-try {
-    val result : UserRead = apiInstance.replaceUser(projId, envId, userId, userCreate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling UsersApi#replaceUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersApi#replaceUser")
-    e.printStackTrace()
-}
+```kotlin
+fun replaceUser(
+    projId: String,
+    envId: String,
+    userId: String,
+    userCreate: UserCreate,
+): UserRead
 ```
 
 ### Parameters
@@ -328,9 +234,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -338,34 +242,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="unassignRoleFromUser"></a>
-# **unassignRoleFromUser**
-> UserRead unassignRoleFromUser(projId, envId, userId, userRoleRemove)
-
+## `unassignRoleFromUser`
 Unassign Role From User
 
 Unassigns the role from the user within the tenant.  The tenant defines the scope of the assignment. In other words, the role is effective only within the tenant.  If the role is not actually assigned, will return 404.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val userId : kotlin.String = userId_example // kotlin.String | Either the unique id of the user, or the URL-friendly key of the user (i.e: the \"slug\").
-val userRoleRemove : UserRoleRemove =  // UserRoleRemove | 
-try {
-    val result : UserRead = apiInstance.unassignRoleFromUser(projId, envId, userId, userRoleRemove)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling UsersApi#unassignRoleFromUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersApi#unassignRoleFromUser")
-    e.printStackTrace()
-}
+```kotlin
+fun unassignRoleFromUser(
+    projId: String,
+    envId: String,
+    userId: String,
+    userRoleRemove: UserRoleRemove,
+): UserRead
 ```
 
 ### Parameters
@@ -383,9 +273,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -393,34 +281,20 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="updateUser"></a>
-# **updateUser**
-> UserRead updateUser(projId, envId, userId, userUpdate)
-
+## `updateUser`
 Update User
 
 Partially updates the user definition. Fields that will be provided will be completely overwritten.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = UsersApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val envId : kotlin.String = envId_example // kotlin.String | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-val userId : kotlin.String = userId_example // kotlin.String | Either the unique id of the user, or the URL-friendly key of the user (i.e: the \"slug\").
-val userUpdate : UserUpdate =  // UserUpdate | 
-try {
-    val result : UserRead = apiInstance.updateUser(projId, envId, userId, userUpdate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling UsersApi#updateUser")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling UsersApi#updateUser")
-    e.printStackTrace()
-}
+```kotlin
+fun updateUser(
+    projId: String,
+    envId: String,
+    userId: String,
+    userUpdate: UserUpdate,
+): UserRead
 ```
 
 ### Parameters
@@ -438,12 +312,9 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
  - **Accept**: application/json
-

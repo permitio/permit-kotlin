@@ -1,6 +1,6 @@
 # ProjectsApi
 
-All URIs are relative to *http://localhost*
+[Client setup and authentication](../README.md#configure-the-client) · [API index](README.md)
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -10,33 +10,16 @@ Method | HTTP request | Description
 [**listProjects**](ProjectsApi.md#listProjects) | **GET** /v2/projects | List Projects
 [**updateProject**](ProjectsApi.md#updateProject) | **PATCH** /v2/projects/{proj_id} | Update Project
 
-
 <a name="createProject"></a>
-# **createProject**
-> ProjectRead createProject(projectCreate)
-
+## `createProject`
 Create Project
 
 Creates a new project under the active organization.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ProjectsApi()
-val projectCreate : ProjectCreate =  // ProjectCreate | 
-try {
-    val result : ProjectRead = apiInstance.createProject(projectCreate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ProjectsApi#createProject")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ProjectsApi#createProject")
-    e.printStackTrace()
-}
+```kotlin
+fun createProject(projectCreate: ProjectCreate): ProjectRead
 ```
 
 ### Parameters
@@ -51,9 +34,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -61,30 +42,15 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="deleteProject"></a>
-# **deleteProject**
-> deleteProject(projId)
-
+## `deleteProject`
 Delete Project
 
 Deletes the project and all its related data.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ProjectsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-try {
-    apiInstance.deleteProject(projId)
-} catch (e: ClientException) {
-    println("4xx response calling ProjectsApi#deleteProject")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ProjectsApi#deleteProject")
-    e.printStackTrace()
-}
+```kotlin
+fun deleteProject(projId: String)
 ```
 
 ### Parameters
@@ -99,9 +65,7 @@ null (empty response body)
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -109,31 +73,15 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="getProject"></a>
-# **getProject**
-> ProjectRead getProject(projId)
-
+## `getProject`
 Get Project
 
 Gets a single project matching the given proj_id, if such project exists.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ProjectsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-try {
-    val result : ProjectRead = apiInstance.getProject(projId)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ProjectsApi#getProject")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ProjectsApi#getProject")
-    e.printStackTrace()
-}
+```kotlin
+fun getProject(projId: String): ProjectRead
 ```
 
 ### Parameters
@@ -148,9 +96,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -158,32 +104,18 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="listProjects"></a>
-# **listProjects**
-> kotlin.collections.List&lt;ProjectRead&gt; listProjects(page, perPage)
-
+## `listProjects`
 List Projects
 
 Lists all the projects under the active organization.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ProjectsApi()
-val page : kotlin.Int = 56 // kotlin.Int | Page number of the results to fetch, starting at 1.
-val perPage : kotlin.Int = 56 // kotlin.Int | The number of results per page (max 100).
-try {
-    val result : kotlin.collections.List<ProjectRead> = apiInstance.listProjects(page, perPage)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ProjectsApi#listProjects")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ProjectsApi#listProjects")
-    e.printStackTrace()
-}
+```kotlin
+fun listProjects(
+    page: kotlin.Int? = 1,
+    perPage: kotlin.Int? = 30,
+): List<ProjectRead>
 ```
 
 ### Parameters
@@ -199,9 +131,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
@@ -209,32 +139,18 @@ Configure HTTPBearer:
  - **Accept**: application/json
 
 <a name="updateProject"></a>
-# **updateProject**
-> ProjectRead updateProject(projId, projectUpdate)
-
+## `updateProject`
 Update Project
 
 Updates the project.
 
-### Example
-```kotlin
-// Import classes:
-//import org.openapitools.client.infrastructure.*
-//import org.openapitools.client.models.*
+### Kotlin signature
 
-val apiInstance = ProjectsApi()
-val projId : kotlin.String = projId_example // kotlin.String | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-val projectUpdate : ProjectUpdate =  // ProjectUpdate | 
-try {
-    val result : ProjectRead = apiInstance.updateProject(projId, projectUpdate)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling ProjectsApi#updateProject")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling ProjectsApi#updateProject")
-    e.printStackTrace()
-}
+```kotlin
+fun updateProject(
+    projId: String,
+    projectUpdate: ProjectUpdate,
+): ProjectRead
 ```
 
 ### Parameters
@@ -250,12 +166,9 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-
-Configure HTTPBearer:
-    ApiClient.accessToken = ""
+[Bearer token](../README.md#configure-the-client)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
  - **Accept**: application/json
-

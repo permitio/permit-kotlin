@@ -312,7 +312,7 @@ src/main/kotlin/org/openapitools/client/models/OrganizationObject.kt
 src/main/kotlin/org/openapitools/client/models/OrganizationRead.kt
 src/main/kotlin/org/openapitools/client/models/OrganizationReadWithAPIKey.kt
 src/main/kotlin/org/openapitools/client/models/OrganizationUpdate.kt
-src/main/kotlin/org/openapitools/client/models/PDPConfigObject.kt
+src/main/kotlin/org/openapitools/client/models/PdpConfigObject.kt
 src/main/kotlin/org/openapitools/client/models/PDPConfigRead.kt
 src/main/kotlin/org/openapitools/client/models/PDPContext.kt
 src/main/kotlin/org/openapitools/client/models/PDPState.kt
