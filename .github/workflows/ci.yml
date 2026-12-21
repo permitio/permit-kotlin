@@ -40,31 +40,30 @@ jobs:
           java-version: '25.0.5+100000002.0.LTS'
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: .github/scripts/package.json
+          node-version-file: package.json
           package-manager-cache: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         env:
           npm_config_ignore_scripts: 'true'
         with:
-          package_json_file: .github/scripts/package.json
+          package_json_file: package.json
           run_install: false
       - name: Scan every locked Kotlin dependency
         run: |
           bash .github/scripts/install-osv.sh
           bash .github/scripts/audit.sh "$RUNNER_TEMP/osv.json"
       - name: Audit workflow tools before installation
-        working-directory: .github/scripts
         run: |
           status=0
           pnpm audit --json > "$RUNNER_TEMP/audit.json" || status=$?
-          node pnpm-audit.ts "$RUNNER_TEMP/audit.json" "$status"
+          node .github/scripts/pnpm-audit.ts "$RUNNER_TEMP/audit.json" "$status"
           exit "$status"
       - name: Install locked tools without lifecycle scripts
-        run: pnpm --dir .github/scripts install --frozen-lockfile --ignore-scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Check formatting, lint, types, spelling, secrets and workflow definitions
-        run: .github/scripts/node_modules/.bin/prek run --all-files --show-diff-on-failure
+        run: node_modules/.bin/prek run --all-files --show-diff-on-failure
       - name: Exercise workflow gates and notification scripts
-        run: pnpm --dir .github/scripts test
+        run: pnpm test
       - name: Compile and test the Kotlin client
         run: |
           ./gradlew --no-daemon --no-build-cache --warning-mode fail clean build

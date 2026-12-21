@@ -33,15 +33,17 @@ The JVM namespace is `org.openapitools.client`. The `apis` package builds HTTP r
 ## Run the workflow checks
 
 The tools under `.github/scripts` use the Node.js and pnpm versions pinned in
-[package.json](.github/scripts/package.json). The script tests also use Bash, Git and jq.
-The first hook run downloads the pinned tools.
+[package.json](package.json). The script tests also use Bash, Git and jq.
+Keep the private manifest and lockfile at the root so Dependabot can open npm updates.
+Upgrade the Node.js runtime and the major version of `@types/node` together. The first hook
+run downloads the pinned tools.
 
 ```sh
-pnpm --dir .github/scripts audit --audit-level=moderate
-pnpm --dir .github/scripts install --frozen-lockfile --ignore-scripts
-.github/scripts/node_modules/.bin/prek install
-.github/scripts/node_modules/.bin/prek run --all-files
-pnpm --dir .github/scripts test
+pnpm audit --audit-level=moderate
+pnpm install --frozen-lockfile --ignore-scripts
+node_modules/.bin/prek install
+node_modules/.bin/prek run --all-files
+pnpm test
 ```
 
 The [weekly security check](.github/workflows/security.yml) scans the locked Gradle packages

@@ -11,6 +11,6 @@ setup. The client targets Java 17.
   headers out of examples, logs and test output.
 - Review dependency locks and verification metadata when changing dependencies. Preserve wrapper
   validation, action pins and minimum job permissions.
-- Run `.github/scripts/node_modules/.bin/prek run --all-files` and
-  `pnpm --dir .github/scripts test` after changing workflows. Test notifications offline.
+- Run `node_modules/.bin/prek run --all-files` and
+  `pnpm test` after changing workflows. Test notifications offline.
 - Keep local IDE settings, build artifacts, dependency caches and Slack previews out of commits.
