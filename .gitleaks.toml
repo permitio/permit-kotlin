@@ -1,4 +1,4 @@
-title = "Permit Kotlin SDK"
+title = "permit-kotlin"
 
 [extend]
 useDefault = true
