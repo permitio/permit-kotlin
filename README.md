@@ -28,8 +28,8 @@ For a complete example, see
 
 ## Contribute a Kotlin SDK
 
-There is no Kotlin-specific SDK. If you want to build one, Permit.io is open to contributions. Open
-an issue in the [permit-java repository](https://github.com/permitio/permit-java/issues) first.
+Permit.io has no Kotlin SDK. If you want to build a native Kotlin SDK, we welcome your contribution.
+Open an issue in the [permit-java repository](https://github.com/permitio/permit-java/issues) first.
 
 ## License
 
