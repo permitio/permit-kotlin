@@ -1,8 +1,35 @@
 # Permit.io Kotlin client
 
-Use this Kotlin/JVM client to manage users, resources, roles and tenants through the Permit.io
-v2 API. Each API class exposes synchronous methods backed by OkHttp. Moshi converts request
-and response bodies to Kotlin types.
+> [!IMPORTANT]
+> Use the [Permit.io Java SDK][java-sdk] in Kotlin applications. The Kotlin client in this
+> repository was never released as a package.
+
+## Use the Java SDK in Kotlin
+
+The Java SDK checks permissions, and manages users, resources, roles and tenants. It works in
+Kotlin/JVM projects on Java 17 or later. Add it to your application's `build.gradle.kts`:
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven {
+        url = uri("https://maven.permit.io")
+        content { includeGroup("io.permit") }
+    }
+}
+
+dependencies {
+    implementation("io.permit:permit-java:3.0.0")
+}
+```
+
+For a complete example, see [Check permissions from Kotlin with the Java SDK][kotlin-docs].
+
+## About this client
+
+This repository holds the source of a Kotlin/JVM client that manages users, resources, roles and
+tenants through the Permit.io v2 API. Each API class exposes synchronous methods backed by
+OkHttp. Moshi converts request and response bodies to Kotlin types.
 
 [API classes and models](docs/README.md) · [Permit API reference][api] ·
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Apache 2.0](LICENSE)
@@ -105,3 +132,5 @@ Report reproducible bugs in [GitHub issues][issues]. Report vulnerabilities
 
 [api]: https://api.permit.io/v2/redoc
 [issues]: https://github.com/permitio/permit-kotlin/issues
+[java-sdk]: https://github.com/permitio/permit-java
+[kotlin-docs]: https://docs.permit.io/sdk/kotlin/quickstart-kotlin
