@@ -1,4 +1,4 @@
-# Contributing to the Permit Kotlin client
+# Contributing
 
 This repository is archived and read-only, so it takes no issues and no pull requests. To contribute
 a Kotlin SDK, see the [README](README.md#contribute-a-kotlin-sdk). The steps below build and check the

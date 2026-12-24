@@ -1,10 +1,10 @@
-# Permit.io Kotlin client
+# Use the Permit.io Java SDK in Kotlin
 
 > [!IMPORTANT]
 > This repository is archived and read-only. In Kotlin applications, use the
 > [Permit.io Java SDK](https://github.com/permitio/permit-java).
 
-## Use the Java SDK in Kotlin
+## Add the Java SDK to your application
 
 The Java SDK works in Kotlin/JVM projects on Java 17 or later. Add it to your application's
 `build.gradle.kts`:

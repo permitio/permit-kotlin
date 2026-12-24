@@ -1,6 +1,7 @@
 # Kotlin client reference
 
-Start with the [client setup](../README.md#configure-the-client). This index describes the
+This repository is archived. In Kotlin applications, use the
+[Permit.io Java SDK](https://github.com/permitio/permit-java). This index describes the
 API surface in this checkout. Open a class to see the HTTP paths, Kotlin signatures,
 parameters and response types. See the [models](#models) for the JSON properties of each type.
 
