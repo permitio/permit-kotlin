@@ -1,7 +1,8 @@
 # Contributing to the Permit Kotlin client
 
-Start from `main` and work on a feature branch. Read the [code of conduct](CODE_OF_CONDUCT.md).
-Please report suspected vulnerabilities [privately](SECURITY.md).
+This repository is archived and read-only, so it takes no issues and no pull requests. To contribute
+a Kotlin SDK, see the [README](README.md#contribute-a-kotlin-sdk). The steps below build and check the
+code as it is.
 
 ## Set up the build
 
@@ -59,10 +60,3 @@ bash .github/scripts/audit.sh "$RUNNER_TEMP/osv.json"
 The audit exits with 0 for a complete clean scan, 1 for findings and 2 for an incomplete scan.
 Use `node .github/scripts/slack-previews.ts` to review notifications offline. The JSON previews
 are ignored by Git.
-
-## Submit a change
-
-Explain the behavior change, relevant test results and compatibility impact in your pull
-request. A merge runs checks on `main`. The repository has no automated package publication
-workflow. Use the [local checkout instructions](README.md#use-a-local-checkout) to try the
-library from a consumer project.
